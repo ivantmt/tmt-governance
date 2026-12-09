@@ -1,0 +1,27 @@
+{% extends "admin/change_form.html" %}
+{% block object-tools %}
+{{ block.super }}
+{% if original %}
+<div class="module" style="padding:12px 16px;margin-bottom:16px;border-left:4px solid var(--primary)">
+  <p style="margin:0 0 8px"><strong>Status:</strong> {{ original.get_status_display }}</p>
+  {% if transitions %}
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">
+    {% for t in transitions %}
+    <form method="post" action="{% url 'admin:registry_modelversion_transition' original.pk t.status %}">
+      {% csrf_token %}
+      <button type="submit" class="button" {% if t.blockers %}disabled title="{{ t.blockers|join:' ' }}"{% endif %}>
+        Move to {{ t.label }}
+      </button>
+      {% if t.blockers %}
+      <ul style="margin:4px 0 0;font-size:12px;color:#b42318">{% for b in t.blockers %}<li>{{ b }}</li>{% endfor %}</ul>
+      {% endif %}
+    </form>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if can_record_decision %}
+  <p style="margin:12px 0 0"><a class="button" href="{{ approval_add_url }}">Record an approval decision</a></p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<h1>Audit log <small>last {{ limit }} changes across all registers</small></h1>
+<div class="card">
+<table class="list audit">
+  <tr><th>When</th><th>Who</th><th>Action</th><th>Record</th><th>Changes</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td class="nowrap">{{ r.when|date:"Y-m-d H:i" }}</td>
+    <td>{{ r.who|default:"system" }}</td>
+    <td>{{ r.action }}</td>
+    <td><span class="muted">{{ r.kind }}</span><br>{{ r.object }}</td>
+    <td>{% for c in r.changes %}<div>{{ c }}</div>{% endfor %}</td>
+  </tr>
+  {% empty %}<tr><td colspan="5" class="muted">No changes recorded yet.</td></tr>{% endfor %}
+</table>
+<p class="muted">Each record's full history, with every field change, is under the History button on its page.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+.env
+*.sqlite3
+__pycache__/
+*.pyc
+staticfiles/
+media/
+data/
+.venv/
+.git
+docs/screenshots/

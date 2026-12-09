@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Governance Hub{% endblock %} · Trustmetric</title>
+<link rel="stylesheet" href="{% static 'core/hub.css' %}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{% url 'dashboard' %}">Trustmetric Governance Hub</a>
+  <nav>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'admin:registry_modelversion_changelist' %}">Models</a>
+    <a href="{% url 'admin:risks_risk_changelist' %}">Risks</a>
+    <a href="{% url 'admin:datasources_datasource_changelist' %}">Data sources</a>
+    <a href="{% url 'admin:risks_control_changelist' %}">Controls (SoA)</a>
+    <a href="{% url 'audit_log' %}">Audit log</a>
+    <a href="{% url 'admin:index' %}">All registers</a>
+  </nav>
+  <span class="user">{{ request.user.get_full_name|default:request.user.username }}</span>
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

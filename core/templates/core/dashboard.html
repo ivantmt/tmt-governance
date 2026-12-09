@@ -1,0 +1,102 @@
+{% extends "core/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard <small>{{ today }}</small></h1>
+
+<section class="grid">
+  <div class="card wide">
+    <h2>Risk heat map <small>open risks, latest current assessment</small></h2>
+    {% if heatmap %}
+    <table class="heat">
+      <tbody>
+      {% for row in heatmap %}
+        <tr>
+          <th class="axis" title="{{ row.level.criteria }}">{{ row.level.value }} · {{ row.level.label }}</th>
+          {% for c in row.cells %}
+            <td style="background:{{ c.rating.colour }}" title="{{ c.rating.label }}">{% if c.count %}<strong>{{ c.count }}</strong>{% endif %}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+      <tfoot><tr><th></th>{% for i in impact_levels %}<th class="axis">{{ i.value }} · {{ i.label }}</th>{% endfor %}</tr></tfoot>
+    </table>
+    <p class="muted">Rows: likelihood. Columns: impact. Method: {{ method.name }}.</p>
+    {% else %}<p class="muted">No active risk method. Run <code>manage.py bootstrap</code>.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Open risks by rating</h2>
+    <table class="list">
+      {% for r in rating_rows %}
+      <tr><td><span class="badge" style="background:{{ r.rating.colour }}">{{ r.rating.label }}</span></td><td class="num">{{ r.count }}</td></tr>
+      {% endfor %}
+    </table>
+    <h2>Model versions by status</h2>
+    <table class="list">
+      {% for status, n in status_counts %}<tr><td>{{ status }}</td><td class="num">{{ n }}</td></tr>{% empty %}<tr><td class="muted">No versions yet.</td></tr>{% endfor %}
+    </table>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h2>Highest risks</h2>
+    <table class="list">
+      <tr><th>Risk</th><th>Score</th><th>Rating</th><th>Due</th></tr>
+      {% for score, risk, a in top_risks %}
+      <tr>
+        <td><a href="{% url 'admin:risks_risk_change' risk.pk %}">{{ risk.code }}</a> {{ risk.title|truncatechars:50 }}</td>
+        <td class="num">{{ score }}</td>
+        <td><span class="badge" style="background:{{ a.rating.colour }}">{{ a.rating.label }}</span></td>
+        <td>{{ a.treatment_due_date|default:"–" }}</td>
+      </tr>
+      {% empty %}<tr><td colspan="4" class="muted">No assessed risks.</td></tr>{% endfor %}
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 class="{% if overdue_actions %}alert{% endif %}">Overdue treatment actions ({{ overdue_actions|length }})</h2>
+    <table class="list">
+      {% for t in overdue_actions %}
+      <tr>
+        <td><a href="{% url 'admin:risks_risk_change' t.risk_id %}">{{ t.risk.code }}</a> {{ t.description|truncatechars:50 }}</td>
+        <td>{{ t.responsible|default:t.responsible_department|default:"–" }}</td>
+        <td class="alert">{{ t.due_date }}</td>
+      </tr>
+      {% empty %}<tr><td class="muted">Nothing overdue.</td></tr>{% endfor %}
+    </table>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h2>Production models with missing information</h2>
+    <table class="list">
+      {% for v, n in incomplete %}
+      <tr><td><a href="{% url 'admin:registry_modelversion_change' v.pk %}">{{ v }}</a></td><td class="num alert">{{ n }} gaps</td></tr>
+      {% empty %}<tr><td class="muted">All production models are complete.</td></tr>{% endfor %}
+    </table>
+    <h2>Model reviews due within {{ warning_days }} days</h2>
+    <table class="list">
+      {% for v in review_due %}
+      <tr><td><a href="{% url 'admin:registry_modelversion_change' v.pk %}">{{ v }}</a></td><td class="{% if v.review_overdue %}alert{% endif %}">{{ v.next_review_date }}</td></tr>
+      {% empty %}<tr><td class="muted">None.</td></tr>{% endfor %}
+    </table>
+    <h2>Metric threshold breaches</h2>
+    <table class="list">
+      {% for m in breaches %}
+      <tr><td>{{ m.version }} · {{ m.get_metric_display }}{% if m.segment %} ({{ m.segment }}){% endif %}</td><td class="num alert">{{ m.value }} vs {{ m.threshold }}</td><td>{{ m.measured_on }}</td></tr>
+      {% empty %}<tr><td class="muted">None.</td></tr>{% endfor %}
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Data provider contracts ending within {{ warning_days }} days</h2>
+    <table class="list">
+      {% for p in expiring %}
+      <tr><td><a href="{% url 'admin:datasources_dataprovider_change' p.pk %}">{{ p.name }}</a></td><td class="{% if p.contract_end < today %}alert{% endif %}">{{ p.contract_end }}</td></tr>
+      {% empty %}<tr><td class="muted">None.</td></tr>{% endfor %}
+    </table>
+  </div>
+</section>
+{% endblock %}

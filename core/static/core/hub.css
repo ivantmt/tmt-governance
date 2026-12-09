@@ -1,0 +1,29 @@
+:root { --ink:#1d2939; --muted:#667085; --line:#e4e7ec; --bg:#f6f7f9; --brand:#1f3a5f; --alert:#b42318; }
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+a { color:var(--brand); }
+header.top { display:flex; align-items:center; gap:24px; padding:10px 24px; background:var(--brand); color:#fff; flex-wrap:wrap; }
+header.top a { color:#fff; text-decoration:none; }
+header.top .brand { font-weight:600; font-size:16px; }
+header.top nav { display:flex; gap:16px; flex-wrap:wrap; }
+header.top nav a { opacity:.85; } header.top nav a:hover { opacity:1; text-decoration:underline; }
+header.top .user { margin-left:auto; opacity:.85; }
+main { max-width:1280px; margin:0 auto; padding:20px 24px 48px; }
+h1 { font-size:22px; margin:4px 0 16px; } h1 small, h2 small { color:var(--muted); font-weight:400; font-size:13px; }
+h2 { font-size:15px; margin:0 0 10px; } h2 + table { margin-bottom:18px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:16px; margin-bottom:16px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; overflow-x:auto; }
+.card.wide { grid-column:span 1; }
+table.list { width:100%; border-collapse:collapse; }
+table.list th, table.list td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.list th { color:var(--muted); font-weight:500; font-size:12px; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+.muted { color:var(--muted); }
+.alert { color:var(--alert); }
+.badge { display:inline-block; color:#fff; padding:1px 8px; border-radius:10px; font-size:12px; white-space:nowrap; }
+table.heat { border-collapse:separate; border-spacing:3px; }
+table.heat td { width:84px; height:52px; text-align:center; color:#fff; font-size:18px; border-radius:4px; }
+table.heat th.axis { font-size:11px; font-weight:500; color:var(--muted); padding:4px 6px; max-width:110px; text-align:right; }
+table.heat tfoot th.axis { text-align:center; }
+table.audit td { font-size:13px; }
