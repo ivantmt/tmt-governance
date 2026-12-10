@@ -25,7 +25,7 @@ def rating_badge(rating):
     if rating is None:
         return "–"
     return format_html(
-        '<span style="background:{};color:#fff;padding:2px 8px;border-radius:10px;white-space:nowrap">{}</span>',
+        '<span class="rating" style="--swatch:{}">{}</span>',
         rating.colour, rating.label,
     )
 

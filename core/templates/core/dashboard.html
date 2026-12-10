@@ -1,10 +1,10 @@
 {% extends "core/base.html" %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
-<h1>Dashboard <small>{{ today }}</small></h1>
+<div class="page-head"><h1>Dashboard</h1><span class="meta">{{ today|date:"l, j F Y" }}</span></div>
 
 <section class="grid">
-  <div class="card wide">
+  <div class="card">
     <h2>Risk heat map <small>open risks, latest current assessment</small></h2>
     {% if heatmap %}
     <table class="heat">
@@ -13,14 +13,14 @@
         <tr>
           <th class="axis" title="{{ row.level.criteria }}">{{ row.level.value }} · {{ row.level.label }}</th>
           {% for c in row.cells %}
-            <td style="background:{{ c.rating.colour }}" title="{{ c.rating.label }}">{% if c.count %}<strong>{{ c.count }}</strong>{% endif %}</td>
+            <td style="background:{{ c.rating.colour }}" title="{{ c.rating.label }}"{% if not c.count %} class="empty"{% endif %}>{% if c.count %}<span class="count">{{ c.count }}</span>{% endif %}</td>
           {% endfor %}
         </tr>
       {% endfor %}
       </tbody>
       <tfoot><tr><th></th>{% for i in impact_levels %}<th class="axis">{{ i.value }} · {{ i.label }}</th>{% endfor %}</tr></tfoot>
     </table>
-    <p class="muted">Rows: likelihood. Columns: impact. Method: {{ method.name }}.</p>
+    <p class="muted heat-note">Rows: likelihood. Columns: impact. Method: {{ method.name }}.</p>
     {% else %}<p class="muted">No active risk method. Run <code>manage.py bootstrap</code>.</p>{% endif %}
   </div>
 
@@ -28,7 +28,7 @@
     <h2>Open risks by rating</h2>
     <table class="list">
       {% for r in rating_rows %}
-      <tr><td><span class="badge" style="background:{{ r.rating.colour }}">{{ r.rating.label }}</span></td><td class="num">{{ r.count }}</td></tr>
+      <tr><td><span class="rating" style="--swatch:{{ r.rating.colour }}">{{ r.rating.label }}</span></td><td class="num">{{ r.count }}</td></tr>
       {% endfor %}
     </table>
     <h2>Model versions by status</h2>
@@ -45,10 +45,10 @@
       <tr><th>Risk</th><th>Score</th><th>Rating</th><th>Due</th></tr>
       {% for score, risk, a in top_risks %}
       <tr>
-        <td><a href="{% url 'admin:risks_risk_change' risk.pk %}">{{ risk.code }}</a> {{ risk.title|truncatechars:50 }}</td>
+        <td><a class="code" href="{% url 'admin:risks_risk_change' risk.pk %}">{{ risk.code }}</a>{{ risk.title|truncatechars:50 }}</td>
         <td class="num">{{ score }}</td>
-        <td><span class="badge" style="background:{{ a.rating.colour }}">{{ a.rating.label }}</span></td>
-        <td>{{ a.treatment_due_date|default:"–" }}</td>
+        <td><span class="rating" style="--swatch:{{ a.rating.colour }}">{{ a.rating.label }}</span></td>
+        <td class="nowrap">{{ a.treatment_due_date|date:"j M Y"|default:"–" }}</td>
       </tr>
       {% empty %}<tr><td colspan="4" class="muted">No assessed risks.</td></tr>{% endfor %}
     </table>
@@ -59,9 +59,9 @@
     <table class="list">
       {% for t in overdue_actions %}
       <tr>
-        <td><a href="{% url 'admin:risks_risk_change' t.risk_id %}">{{ t.risk.code }}</a> {{ t.description|truncatechars:50 }}</td>
+        <td><a class="code" href="{% url 'admin:risks_risk_change' t.risk_id %}">{{ t.risk.code }}</a>{{ t.description|truncatechars:50 }}</td>
         <td>{{ t.responsible|default:t.responsible_department|default:"–" }}</td>
-        <td class="alert">{{ t.due_date }}</td>
+        <td class="alert nowrap">{{ t.due_date|date:"j M Y" }}</td>
       </tr>
       {% empty %}<tr><td class="muted">Nothing overdue.</td></tr>{% endfor %}
     </table>

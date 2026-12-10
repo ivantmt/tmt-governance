@@ -1,0 +1,22 @@
+<header class="tm-header">
+  <a class="tm-brand" href="{% url 'dashboard' %}">
+    <span class="tm-brand-name">TrustMetric</span>
+    <span class="tm-brand-product">Governance Hub</span>
+  </a>
+  {% if user.is_authenticated and user.is_staff %}
+  <nav class="tm-nav" aria-label="Main">
+    <a href="{% url 'dashboard' %}"{% if nav_section == "dashboard" %} aria-current="page"{% endif %}>Dashboard</a>
+    <a href="{% url 'admin:registry_modelversion_changelist' %}"{% if nav_section == "models" %} aria-current="page"{% endif %}>Models</a>
+    <a href="{% url 'admin:risks_risk_changelist' %}"{% if nav_section == "risks" %} aria-current="page"{% endif %}>Risks</a>
+    <a href="{% url 'admin:datasources_datasource_changelist' %}"{% if nav_section == "datasources" %} aria-current="page"{% endif %}>Data sources</a>
+    <a href="{% url 'admin:risks_control_changelist' %}"{% if nav_section == "controls" %} aria-current="page"{% endif %}>Controls (SoA)</a>
+    <a href="{% url 'audit_log' %}"{% if nav_section == "audit" %} aria-current="page"{% endif %}>Audit log</a>
+    <a href="{% url 'admin:index' %}"{% if nav_section == "registers" %} aria-current="page"{% endif %}>All registers</a>
+  </nav>
+  <div class="tm-user">
+    <strong>{{ user.get_full_name|default:user.get_username }}</strong>
+    {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">Change password</a>{% endif %}
+    <form method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+  </div>
+  {% endif %}
+</header>

@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'core/brand.css' %}">
+<link rel="stylesheet" href="{% static 'core/admin.css' %}">
+{% endblock %}
+
+{# The brand is a white theme; drop the admin's dark mode and its theme toggle. #}
+{% block dark-mode-vars %}{% endblock %}
+
+{% block header %}{% include "core/_header.html" %}{% endblock %}
+
+{% block nav-global %}{% endblock %}

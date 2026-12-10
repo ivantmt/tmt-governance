@@ -1,0 +1,98 @@
+/* Django admin in Trustmetric colours. Loaded after admin/base.css, so these variables win. */
+:root, html[data-theme] {
+  --primary: var(--tm-green-ink);
+  --secondary: var(--tm-green-ink);
+  --accent: var(--tm-green);
+  --primary-fg: #fff;
+
+  --body-fg: var(--tm-navy);
+  --body-bg: var(--tm-white);
+  --body-quiet-color: var(--tm-slate);
+  --body-medium-color: #3a4552;
+  --body-loud-color: var(--tm-navy);
+
+  --header-color: var(--tm-navy);
+  --header-branding-color: var(--tm-navy);
+  --header-bg: var(--tm-white);
+  --header-link-color: var(--tm-green-ink);
+
+  --breadcrumbs-fg: var(--tm-slate);
+  --breadcrumbs-link-fg: var(--tm-green-ink);
+  --breadcrumbs-bg: var(--tm-mist);
+
+  --link-fg: var(--tm-green-ink);
+  --link-hover-color: var(--tm-green-deep);
+  --link-selected-fg: var(--tm-green-deep);
+
+  --hairline-color: var(--tm-line);
+  --border-color: #cdd5df;
+  --darkened-bg: var(--tm-mist);
+  --selected-bg: var(--tm-green-wash);
+  --selected-row: var(--tm-green-wash);
+
+  --button-fg: #fff;
+  --button-bg: var(--tm-green-ink);
+  --button-hover-bg: var(--tm-green-deep);
+  --default-button-bg: var(--tm-green-deep);
+  --default-button-hover-bg: #005a40;
+  --close-button-bg: var(--tm-slate);
+  --close-button-hover-bg: var(--tm-navy);
+  --delete-button-bg: var(--tm-alert);
+
+  --object-tools-fg: var(--tm-green-ink);
+  --object-tools-bg: var(--tm-white);
+  --object-tools-hover-bg: var(--tm-green-wash);
+
+  --message-success-bg: var(--tm-green-wash);
+
+  --font-family-primary: var(--tm-font);
+  --font-family-monospace: var(--tm-mono);
+}
+
+body { background: var(--tm-mist); }
+#container { background: var(--tm-mist); }
+#content { background: transparent; }
+
+#content h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--tm-navy); }
+#content h2 { font-weight: 600; }
+
+div.breadcrumbs { border-bottom: 1px solid var(--tm-line); padding-top: 9px; padding-bottom: 9px; }
+
+/* Section headings on light green instead of solid bars. */
+.module h2, .module caption, .inline-group h2 {
+  background: var(--tm-green-wash); color: var(--tm-navy);
+  font-weight: 600; letter-spacing: 0.02em;
+}
+.module caption a.section:link, .module caption a.section:visited,
+.module h2 a:link, .module h2 a:visited { color: var(--tm-navy); }
+fieldset.module, div.module, .inline-group {
+  background: var(--tm-white); border: 1px solid var(--tm-line); border-radius: 8px; overflow: hidden;
+}
+#changelist-filter h2 { background: none; color: var(--tm-navy); }
+#changelist .actions, #changelist #toolbar { background: var(--tm-white); border-color: var(--tm-line); }
+#changelist table thead th { background: var(--tm-mist); color: var(--tm-slate); }
+#changelist-form .results, #changelist .paginator { background: var(--tm-white); }
+
+/* Outlined object tools (Add, History) so the green stays for primary actions. */
+.object-tools a:link, .object-tools a:visited {
+  border: 1px solid var(--tm-green-ink); text-transform: none; letter-spacing: 0;
+  font-size: 0.8125rem; font-weight: 500;
+}
+.object-tools a.addlink { background-image: none; padding-right: 12px; }
+.object-tools a.addlink::before { content: "+ "; }
+.object-tools a.viewsitelink { background-image: none; padding-right: 12px; }
+
+.button, input[type=submit], input[type=button], .submit-row input, a.button { border-radius: 6px; }
+
+/* Nav sidebar: active model on light green. */
+#nav-sidebar .current-model { background: var(--tm-green-wash); }
+#nav-sidebar .module th a, #nav-sidebar .module caption a { color: var(--tm-navy); }
+.toggle-nav-sidebar { background: var(--tm-white); border-color: var(--tm-line); color: var(--tm-slate); }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--tm-green-ink); outline-offset: 2px;
+}
+
+/* Login page: centred card under the brand header. */
+.login #container { border: 1px solid var(--tm-line); border-radius: 10px; overflow: hidden; }
+.login .tm-header { padding: 0 24px; }
